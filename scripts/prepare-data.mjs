@@ -185,6 +185,21 @@ const manualRepositories = {
     organizationProfile: 'https://github.com/cltk',
     source: 'manual',
   },
+
+  'GNU Octave': {
+    repositories: [
+      {
+        label: 'Official repositories',
+        url: 'https://github.com/gnu-octave',
+        host: 'GitHub',
+        verified: true,
+        lastChecked: '2026-12-01',
+      }
+    ],
+    organizationProfile: 'https://github.com/gnu-octave',
+    source: 'manual',
+  },
+
   FOSDEM: {
     repositories: [
       {
