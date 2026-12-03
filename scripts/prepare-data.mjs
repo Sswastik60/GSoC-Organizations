@@ -194,7 +194,7 @@ const manualRepositories = {
         host: 'GitHub',
         verified: true,
         lastChecked: '2026-12-01',
-      }
+      },
     ],
     organizationProfile: 'https://github.com/gnu-octave',
     source: 'manual',
