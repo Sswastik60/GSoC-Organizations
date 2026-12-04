@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { DIRECTORY_AVAILABLE } from '../../src/lib/site-status.js';
+
+test.skip(
+  !DIRECTORY_AVAILABLE,
+  'The archive directory is withdrawn pending independent data.',
+);
 
 const organizations = JSON.parse(
   readFileSync(
@@ -71,9 +77,13 @@ test('pagination keeps incremental loading and searches the whole directory', as
     'data-ready',
     'true',
   );
-  await expect(page).toHaveTitle('GSoC Organizations | Page 2 of 11');
+  await expect(page).toHaveTitle(
+    `GSoC Organizations | Page 2 of ${Math.ceil(organizations.length / 48)}`,
+  );
   await expect(page.getByRole('article')).toHaveCount(48);
-  await expect(page.getByText('Showing 49–96 of 519')).toBeVisible();
+  await expect(
+    page.getByText(`Showing 49–96 of ${organizations.length}`),
+  ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Previous page' }),
   ).toHaveAttribute('href', '/');
@@ -83,7 +93,9 @@ test('pagination keeps incremental loading and searches the whole directory', as
   await more.click();
   await expect(page.getByRole('article')).toHaveCount(96);
   await expect(more).toHaveAttribute('href', '/organizations/page/4/');
-  await expect(page.getByText('Showing 49–144 of 519')).toBeVisible();
+  await expect(
+    page.getByText(`Showing 49–144 of ${organizations.length}`),
+  ).toBeVisible();
   await expect(page.locator('.site-loading')).toBeHidden();
 
   await page
@@ -115,5 +127,11 @@ test('the sitemap includes directory pages with valid boundaries', async ({
     );
   }
   expect((await request.get('/organizations/page/1/')).status()).toBe(404);
-  expect((await request.get('/organizations/page/12/')).status()).toBe(404);
+  expect(
+    (
+      await request.get(
+        `/organizations/page/${Math.ceil(organizations.length / 48) + 1}/`,
+      )
+    ).status(),
+  ).toBe(404);
 });
