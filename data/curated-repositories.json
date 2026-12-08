@@ -15,14 +15,14 @@
   "GNU Project": {
     "repositories": [
       {
-        "label": "Official repositories",
-        "url": "https://savannah.gnu.org",
+        "label": "GNU Savannah Git repositories",
+        "url": "https://https.git.savannah.gnu.org/git/",
         "host": "Self-hosted Git",
         "verified": true,
-        "lastChecked": "2026-12-09"
+        "lastChecked": "2026-12-08"
       }
     ],
-    "organizationProfile": "https://savannah.gnu.org",
+    "organizationProfile": "https://savannah.gnu.org/",
     "source": "manual"
   },
   "Classical Language Toolkit": {
