@@ -17,7 +17,7 @@
       {
         "label": "Official repositories",
         "url": "https://savannah.gnu.org",
-        "host": "GNU Savannah",
+        "host": "Self-hosted Git",
         "verified": true,
         "lastChecked": "2026-12-09"
       }
